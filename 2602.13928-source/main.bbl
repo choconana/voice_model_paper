@@ -1,0 +1,118 @@
+\begin{thebibliography}{10}
+
+\bibitem{sopranodataproutskova2013}
+Tim~Crawford Polina~Proutskova, Christophe~Rhodes and Geraint Wiggins,
+\newblock ``Breathy, resonant, pressed – automatic detection of phonation mode from audio recordings of singing,''
+\newblock {\em Journal of New Music Research}, vol. 42, no. 2, pp. 171--186, 2013.
+
+\bibitem{brandner2023classification}
+Manuel Brandner, Paul~Armin Bereuter, Sudarsana~Reddy Kadiri, and Alois Sontacchi,
+\newblock ``Classification of phonation modes in classical singing using modulation power spectral features,''
+\newblock {\em IEEE Access}, vol. 11, pp. 29149--29161, 2023.
+
+\bibitem{sund}
+Johan Sundberg,
+\newblock {\em The Science of the Singing Voice},
+\newblock Illinois University Press, 1987.
+
+\bibitem{vq_correlates}
+C.~Gobl,
+\newblock ``A preliminary study of acoustic voice quality correlates,''
+\newblock {\em STL-QPSR, KTH, Sweden}, vol. 30, no. 4, pp. 9--22, 1989.
+
+\bibitem{kadiri2020analysis}
+Sudarsana~Reddy Kadiri, Paavo Alku, and Bayya Yegnanarayana,
+\newblock ``Analysis and classification of phonation types in speech and singing voice,''
+\newblock {\em Speech Communication}, vol. 118, pp. 33--47, 2020.
+
+\bibitem{hsu2021hubert}
+Wei-Ning Hsu, Benjamin Bolte, Yao-Hung Tsai, Kushal Lakhotia, Ruslan Salakhutdinov, and Abdelrahman Mohamed,
+\newblock ``Hu{BERT}: Self-supervised speech representation learning by masked prediction of hidden units,''
+\newblock {\em IEEE/ACM Transactions on Audio, Speech, and Language Processing}, vol. PP, pp. 1--1, 10 2021.
+
+\bibitem{aly2021}
+Omar Mohamed and Salah~A. Aly,
+\newblock ``Arabic speech emotion recognition employing wav2vec2.0 and hubert based on {BAVED} dataset,''
+\newblock {\em CoRR}, vol. abs/2110.04425, 2021.
+
+\bibitem{KADIRI2024101550}
+Sudarsana~Reddy Kadiri, Farhad Javanmardi, and Paavo Alku,
+\newblock ``Investigation of self-supervised pre-trained models for classification of voice quality from speech and neck surface accelerometer signals,''
+\newblock {\em Computer Speech \& Language}, vol. 83, pp. 101550, 2024.
+
+\bibitem{rouas2016automatic}
+Jean-Luc Rouas and Leonidas Ioannidis,
+\newblock ``Automatic classification of phonation modes in singing voice: Towards singing style characterisation and application to ethnomusicological recordings,''
+\newblock in {\em Interspeech}, 2016, pp. 150--154.
+
+\bibitem{stoller2016analysis}
+Daniel Stoller and Simon Dixon,
+\newblock ``Analysis and classification of phonation modes in singing,''
+\newblock in {\em Proc. International Society for Music Information Retrieval}, 2016.
+
+\bibitem{patman2025breathy}
+Chloe Patman, Paul Foulkes, and Kirsty McDougall,
+\newblock ``Acoustic methods for analysing breathy and whispery voices: A systematic review,''
+\newblock {\em Phonetica}, vol. 82, no. 4, pp. 271--299, 2025.
+
+\bibitem{lameris2025voicequalityvc}
+Harm Lameris, Joakim Gustafsson, and Éva Székely,
+\newblock ``Voicequalityvc: A voice conversion system for studying the perceptual effects of voice quality in speech,''
+\newblock in {\em Proceedings of Interspeech 2025}, 2025, pp. 2295--2299.
+
+\bibitem{sun2020residual}
+Xiaoheng Sun, Yiliang Jiang, and Wei Li,
+\newblock ``Residual attention based network for automatic classification of phonation modes,''
+\newblock in {\em IEEE International Conference on Multimedia and Expo (ICME)}, 2020, pp. 1--6.
+
+\bibitem{wang2023phonation}
+Yixin Wang, Wei Wei, and Ye~Wang,
+\newblock ``Phonation mode detection in singing: A singer adapted model,''
+\newblock in {\em IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)}, 2023, pp. 1--5.
+
+\bibitem{wang2023disentangled}
+Yixin Wang, Wei Wei, Xiangming Gu, Xiaohong Guan, and Ye~Wang,
+\newblock ``Disentangled adversarial domain adaptation for phonation mode detection in singing and speech,''
+\newblock {\em IEEE/ACM Transactions on Audio, Speech, and Language Processing}, 2023.
+
+\bibitem{mittapalle2024wavelet}
+Kiran~Reddy Mittapalle and Paavo Alku,
+\newblock ``Classification of phonation types in singing voice using wavelet scattering network-based features,''
+\newblock {\em JASA Express Letters}, vol. 4, no. 6, pp. 065201, 2024.
+
+\bibitem{baevski2020wav2vec2}
+Alexei Baevski, Yuhao Zhou, Abdelrahman Mohamed, and Michael Auli,
+\newblock ``wav2vec 2.0: A framework for self-supervised learning of speech representations,''
+\newblock {\em Advances in Neural Information Processing Systems}, vol. 33, pp. 12449--12460, 2020.
+
+\bibitem{cui2025speechlm}
+Wenqian Cui, Dianzhi Yu, Xiaoqi Jiao, Ziqiao Meng, Guangyan Zhang, Qichao Wang, Steven~Y. Guo, and Irwin King,
+\newblock ``Recent advances in speech language models: A survey,''
+\newblock in {\em Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics}, 2025, pp. 13943--13970.
+
+\bibitem{yang2024superb}
+Shu-wen Yang, Heng-Jui Chang, Zili Huang, Andy~T. Liu, Cheng-I Lai, Haibin Wu, Jiatong Shi, Xuankai Chang, Hsiang-Sheng Tsai, Wen-Chin Huang, Tzu-hsun Feng, Po-Han Chi, Yist~Y. Lin, Yung-Sung Chuang, Tzu-Hsien Huang, Wei-Cheng Tseng, Kushal Lakhotia, Shang-Wen Li, Abdelrahman Mohamed, Shinji Watanabe, and Hung-yi Lee,
+\newblock ``A large-scale evaluation of speech foundation models,''
+\newblock {\em IEEE/ACM Transactions on Audio, Speech, and Language Processing}, vol. 32, pp. 2884--2899, 2024.
+
+\bibitem{verdini2025connect}
+Francesco Verdini, Pierfrancesco Melucci, Stefano Perna, Francesco Cariaggi, Marco Gaido, Sara Papi, Szymon Mazurek, Marek Kasztelnik, Luisa Bentivogli, Sébastien Bratières, Paolo Merialdo, and Simone Scardapane,
+\newblock ``How to connect speech foundation models and large language models? what matters and what does not,'' 2025,
+\newblock arXiv:2409.17044.
+
+\bibitem{javanmardi2024exploring}
+Farhad Javanmardi, Sudarsana~Reddy Kadiri, and Paavo Alku,
+\newblock ``Exploring the impact of fine-tuning the wav2vec2 model in database-independent detection of dysarthric speech,''
+\newblock {\em IEEE journal of biomedical and health informatics}, vol. 28, no. 8, pp. 4951--4962, 2024.
+
+\bibitem{javanmardi2024pre}
+Farhad Javanmardi, Sudarsana~Reddy Kadiri, and Paavo Alku,
+\newblock ``Pre-trained models for detection and severity level classification of dysarthria from speech,''
+\newblock {\em Speech Communication}, vol. 158, pp. 103047, 2024.
+
+\bibitem{vaidya2022ssl_layers}
+Aditya~R. Vaidya, Shailee Jain, and Alexander Huth,
+\newblock ``Self-supervised models of audio effectively explain human cortical responses to speech,''
+\newblock in {\em Proceedings of the 39th International Conference on Machine Learning}. Jul 17--23 2022, vol. 162, pp. 21927--21944, PMLR.
+
+\end{thebibliography}

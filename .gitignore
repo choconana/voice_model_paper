@@ -1,0 +1,73 @@
+# ===== 原始下载包（解压到 *-source/ 后 tar.gz 不入库）=====
+*.tar.gz
+*.zip
+
+# ===== Python 缓存 =====
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ===== Node.js 依赖 =====
+node_modules/
+.pnpm-store/
+package-lock.json.bak
+yarn-error.log
+
+# ===== Jupyter checkpoints =====
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ===== 虚拟环境 =====
+venv/
+.venv/
+env/
+.env
+
+# ===== 临时 / 输出文件 =====
+*.tmp
+*.bak
+*.log
+*.out
+*.partial.json
+*.state.json
+*.signature.json
+
+# ===== 大型二进制产物（model checkpoint / numpy cache / dataset 等）=====
+# 这些是训练产物，体积大且可复现；按需从 README 指引重新生成
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.pkl
+*.bin
+*.safetensors
+*.h5
+*.hdf5
+
+# ===== 排除 reproduction 的运行时 outputs（checkpoint / feature cache）=====
+reproduction/**/outputs/
+reproduction/**/.cache/
+
+# ===== 排除 voice2mode-code submodule 自身的 git 痕迹 =====
+# (由 .gitmodules 管理)
+
+# ===== 不上传原始 PDF（改用 GitHub Release 下载，见 tools/download_pdfs.py）=====
+# 保留目录结构和 .gitkeep，PDF 文件本身从 Release 下载
+notes/_pdfs/*
+!notes/_pdfs/.gitkeep
+!notes/_pdfs/README.md

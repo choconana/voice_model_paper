@@ -1,0 +1,35 @@
+﻿=== aaen2021 deconstructing_timbre ===
+Title: Deconstructing Timbre into 5 Physiological Parameters: Vocal Mode, Amount of Metal, Degree of Density, Size of Larynx, and Sound Coloring
+Year: 2021
+OpenAlex: https://openalex.org/W4200150938
+DOI: https://doi.org/10.1016/j.jvoice.2021.11.013
+OA: {'is_oa': False, 'oa_status': 'closed', 'oa_url': None, 'any_repository_has_fulltext': False}
+Best OA: None
+Locations:
+
+=== Aaen 2021 papers ===
+  - 2024 | Correlating Degree of Thyroid Tilt Independent of f o Control as a Mechanism for
+    DOI: https://doi.org/10.1159/000542842
+    OA: closed -> None
+  - 2024 | Towards Improved Auditory-Perceptual Assessment of Timbres: Comparing Accuracy a
+    DOI: https://doi.org/10.1016/j.jvoice.2024.03.039
+    OA: closed -> None
+  - 2022 | Extreme Vocals鈥擜 Retrospective Longitudinal study of Vocal Health in 20 Professi
+    DOI: https://doi.org/10.1016/j.jvoice.2022.05.002
+    OA: closed -> None
+  - 2021 | Deconstructing Timbre into 5 Physiological Parameters: Vocal Mode, Amount of Met
+    DOI: https://doi.org/10.1016/j.jvoice.2021.11.013
+    OA: closed -> None
+  - 2021 | Extreme Vocal Effects Distortion, Growl, Grunt, Rattle, and Creaking as Measured
+    DOI: https://doi.org/10.1016/j.jvoice.2021.11.010
+    OA: closed -> None
+  - 2018 | Investigating Laryngeal 鈥淭ilt鈥?on Same-pitch Phonation鈥擯reliminary Findings of V
+    DOI: https://doi.org/10.1016/j.jvoice.2018.02.023
+    OA: closed -> None
+
+=== Sadolin papers (search for Leppavuori / MRI) ===
+  - 2026 | 鈥淢etal鈥?and 鈥淒ensity鈥?in Phonation according to Complete Voc
+    DOI: https://doi.org/10.1159/000550742
+    Authors: Mari Lepp盲vuori, Tero Ik盲valko, Mathias Aaen, Cathrine Sadolin, Paavo Alku, Anne-Maria Laukkanen
+    OA: closed -> None
+

@@ -1,0 +1,27 @@
+\begin{tabular}{|l|cc|cc|cc|cc|}
+\hline
+\multirow{2}{*}{Classifier} 
+  & \multicolumn{2}{c|}{Annotated} 
+  & \multicolumn{2}{c|}{Nominal} 
+  & \multicolumn{2}{c|}{Strong Consensus} 
+  & \multicolumn{2}{c|}{Weak Consensus} \\
+  & All [\%] & Phones [\%] 
+  & All [\%] & Phones [\%] 
+  & All [\%] & Phones [\%] 
+  & All [\%] & Phones [\%] \\
+\hline
+ResNet18 (Pret.)     & 79.5 & 78.9 & 94.7 & 93.7 & 90.6 & 89.2 & 81.9 & 81.2 \\
+ResNet18             & \textbf{81.3} & \textbf{80.9} & 95.2 & 94.2 & 89.4 & 86.5 & \textbf{82.4} & \textbf{81.4} \\
+ResNet34 (Pret.)     & 80.3 & 79.9 & \textbf{95.3} & \textbf{94.4} & \textbf{90.9} & \textbf{89.8} & 81.5 & 80.6 \\
+ResNet34             & 80.9 & 80.5 & 94.9 & 93.6 & 87.1 & 85.1 & 79.6 & 78.9 \\
+XGBoost              & 78.2 & 77.0 & 92.8 & 91.5 & 84.4 & 82.6 & 78.7 & 77.9 \\
+Random Forest        & 75.7 & 74.1 & 89.9 & 88.7 & 76.7 & 73.2 & 75.3 & 74.4 \\
+KNN-1                & 74.8 & 74.6 & 88.2 & 88.0 & 80.0 & 78.9 & 74.6 & 74.4 \\
+KNN-3                & 75.2 & 74.6 & 87.4 & 86.2 & 76.2 & 77.1 & 74.3 & 72.9 \\
+KNN-5                & 76.1 & 75.8 & 86.2 & 85.2 & 79.2 & 78.8 & 75.7 & 75.1 \\
+KNN-7                & 76.7 & 76.5 & 87.0 & 86.1 & 77.4 & 74.4 & 75.9 & 75.5 \\
+SVM (Poly.)          & 53.7 & 53.0 & 64.1 & 63.0 & 47.6 & 47.2 & 52.5 & 51.1 \\
+SVM (RBF)            & 69.6 & 67.9 & 78.2 & 75.9 & 80.9 & 77.4 & 70.5 & 68.2 \\
+SVM (Lin.)           & 50.2 & 48.8 & 57.7 & 56.4 & 47.0 & 45.9 & 48.2 & 47.3 \\
+\hline
+\end{tabular}

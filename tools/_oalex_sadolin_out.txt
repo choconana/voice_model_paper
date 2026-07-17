@@ -1,0 +1,61 @@
+﻿=== Sadolin p2 ===
+  - 2014 | The Importance of Onset Features in Listeners鈥?Perception of Vocal Modes in Singing
+    DOI: None  OpenAlex: https://openalex.org/W1801274653
+    Authors: Eddy B. Brixen, Cathrine Sadolin, Henrik Kjelin
+    OA: closed -> None
+      loc pdf=None land=https://www.aes.org/e-lib/browse.cfm?elib=17462
+
+  - 2013 | Acoustical Characteristics of Vocal Modes in Singing
+    DOI: None  OpenAlex: https://openalex.org/W1580702490
+    Authors: Eddy B. Brixen, Cathrine Sadolin, Henrik Kjelin
+    OA: closed -> None
+      loc pdf=None land=https://www.aes.org/e-lib/browse.cfm?elib=16797
+
+  - 2012 | On Acoustic Detection of Vocal Modes
+    DOI: None  OpenAlex: https://openalex.org/W2225353292
+    Authors: Eddy B. Brixen, Cathrine Sadolin, Henrik Kjelin
+    OA: closed -> None
+      loc pdf=None land=https://www.aes.org/e-lib/browse.cfm?elib=16258
+
+=== Sadolin p1 (asc) ===
+  - 2012 | On Acoustic Detection of Vocal Modes
+    DOI: None  OpenAlex: https://openalex.org/W2225353292
+    Authors: Eddy B. Brixen, Cathrine Sadolin, Henrik Kjelin
+    OA: closed -> None
+      loc pdf=None land=https://www.aes.org/e-lib/browse.cfm?elib=16258
+
+  - 2013 | Acoustical Characteristics of Vocal Modes in Singing
+    DOI: None  OpenAlex: https://openalex.org/W1580702490
+    Authors: Eddy B. Brixen, Cathrine Sadolin, Henrik Kjelin
+    OA: closed -> None
+      loc pdf=None land=https://www.aes.org/e-lib/browse.cfm?elib=16797
+
+  - 2014 | The Importance of Onset Features in Listeners鈥?Perception of Vocal Modes in Singing
+    DOI: None  OpenAlex: https://openalex.org/W1801274653
+    Authors: Eddy B. Brixen, Cathrine Sadolin, Henrik Kjelin
+    OA: closed -> None
+      loc pdf=None land=https://www.aes.org/e-lib/browse.cfm?elib=17462
+
+  - 2018 | Investigating Laryngeal 鈥淭ilt鈥?on Same-pitch Phonation鈥擯reliminary Findings of Vocal Mode 
+    DOI: https://doi.org/10.1016/j.jvoice.2018.02.023  OpenAlex: https://openalex.org/W2886271911
+    Authors: Mathias Aaen, Julian McGlashan, Cathrine Sadolin
+    OA: closed -> None
+      loc pdf=None land=https://doi.org/10.1016/j.jvoice.2018.02.023
+      loc pdf=None land=https://pubmed.ncbi.nlm.nih.gov/30122461
+      loc pdf=None land=https://pure.au.dk/portal/en/publications/7052ecfb-f0de-4ab3-ab11-d521284cfd72
+
+  - 2021 | Deconstructing Timbre into 5 Physiological Parameters: Vocal Mode, Amount of Metal, Degree
+    DOI: https://doi.org/10.1016/j.jvoice.2021.11.013  OpenAlex: https://openalex.org/W4200150938
+    Authors: Mathias Aaen, Julian McGlashan, Noor Christoph, Cathrine Sadolin
+    OA: closed -> None
+      loc pdf=None land=https://doi.org/10.1016/j.jvoice.2021.11.013
+      loc pdf=None land=https://pubmed.ncbi.nlm.nih.gov/34973893
+
+  - 2023 | Towards Automated Vocal Mode Classification in Healthy Singing Voice鈥擜n XGBoost Decision T
+    DOI: https://doi.org/10.1016/j.jvoice.2023.09.006  OpenAlex: https://openalex.org/W4388590197
+    Authors: J.-C. Sol, Mathias Aaen, Cathrine Sadolin, Louis ten Bosch
+    OA: closed -> None
+      loc pdf=None land=https://doi.org/10.1016/j.jvoice.2023.09.006
+      loc pdf=None land=https://pubmed.ncbi.nlm.nih.gov/37953088
+      loc pdf=None land=https://hdl.handle.net/2066/305863
+

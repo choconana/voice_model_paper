@@ -1,0 +1,49 @@
+{
+   "sources" : [
+      {
+         "usage" : "toplevel",
+         "filename" : "main.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "IEEEbib.bst"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "main.bbl"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "references.bib"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/accuracy_svm_svg-tex.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/accuracy_svm_svg-tex.pdf_tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/accuracy_xgb_svg-tex.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/accuracy_xgb_svg-tex.pdf_tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/voice2mode_framework_svg-tex.pdf"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "svg-inkscape/voice2mode_framework_svg-tex.pdf_tex"
+      }
+   ],
+   "spec_version" : 1,
+   "texlive_version" : "2025",
+   "process" : {
+      "compiler" : "pdflatex"
+   }
+}

@@ -1,0 +1,41 @@
+﻿=== TechSinger ===
+  - 2025 | TechSinger: Technique Controllable Multilingual Singing Voice Synthesis via Flow Matching
+    OpenAlex: https://openalex.org/W4409348103  DOI: https://doi.org/10.1609/aaai.v39i22.34571
+    OA: diamond -> https://ojs.aaai.org/index.php/AAAI/article/download/34571/36726
+      loc pdf=https://ojs.aaai.org/index.php/AAAI/article/download/34571/36726 land=https://doi.org/10.1609/aaai.v39i22.34571
+      loc pdf=None land=https://ojs.aaai.org/index.php/AAAI/article/view/34571
+
+  - 2025 | TechSinger: Technique Controllable Multilingual Singing Voice Synthesis via Flow Matching
+    OpenAlex: https://openalex.org/W4407759496  DOI: https://doi.org/10.48550/arxiv.2502.12572
+    OA: green -> https://arxiv.org/pdf/2502.12572
+      loc pdf=https://arxiv.org/pdf/2502.12572 land=http://arxiv.org/abs/2502.12572
+      loc pdf=None land=https://doi.org/10.48550/arxiv.2502.12572
+
+=== VocalSet ===
+  - 2018 | Vocalset: A Singing Voice Dataset
+    OpenAlex: https://openalex.org/W2903032817  DOI: https://doi.org/10.5281/zenodo.1193957
+    OA: green -> https://zenodo.org/record/1193957
+      loc pdf=None land=https://zenodo.org/record/1193957
+      loc pdf=None land=https://doi.org/10.5281/zenodo.1193957
+
+  - 2022 | Annotated-VocalSet: A Singing Voice Dataset
+    OpenAlex: https://openalex.org/W4296095733  DOI: https://doi.org/10.3390/app12189257
+    OA: gold -> https://www.mdpi.com/2076-3417/12/18/9257/pdf?version=1663317403
+      loc pdf=https://www.mdpi.com/2076-3417/12/18/9257/pdf?version=1663317403 land=https://doi.org/10.3390/app12189257
+      loc pdf=None land=https://doaj.org/article/8419781aa6fa42faa7d8f47adb4324be
+      loc pdf=None land=https://dx.doi.org/10.3390/app12189257
+
+  - 2018 | Vocalset: A Singing Voice Dataset
+    OpenAlex: https://openalex.org/W4393749115  DOI: https://doi.org/10.5281/zenodo.1442513
+    OA: green -> https://zenodo.org/record/1442513
+      loc pdf=None land=https://zenodo.org/record/1442513
+      loc pdf=None land=https://doi.org/10.5281/zenodo.1442513
+
+=== Humphrey ===
+  - 2018 | An Introduction to Signal Processing for Singing-Voice Analysis: High Notes in the Effort 
+    OpenAlex: https://openalex.org/W2906098386  DOI: https://doi.org/10.1109/msp.2018.2875133
+    OA: closed -> None
+      loc pdf=None land=https://doi.org/10.1109/msp.2018.2875133
+      loc pdf=None land=http://publica.fraunhofer.de/documents/N-549537.html
+      loc pdf=None land=https://publica.fraunhofer.de/handle/publica/258144
+

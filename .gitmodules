@@ -1,0 +1,3 @@
+[submodule "voice2mode-code"]
+	path = voice2mode-code
+	url = git@github.com:choconana/voice2mode.git

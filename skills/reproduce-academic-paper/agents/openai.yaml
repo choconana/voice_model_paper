@@ -1,0 +1,4 @@
+interface:
+  display_name: "论文复现全流程"
+  short_description: "评估复现条件、审计归档代码、验证实验并完成结果对比分析"
+  default_prompt: "Use $reproduce-academic-paper to assess feasibility, reproduce the target claim, audit and archive reusable code, verify metrics, and write an evidence-backed report."

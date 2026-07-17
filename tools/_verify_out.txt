@@ -1,0 +1,13 @@
+FILE: mert2023.md
+Total lines: 339
+Total chars: 14179
+---FIRST 5 LINES---
+# MERT: Acoustic Music Understanding Model with Large-Scale Self-Supervised Training (2023)
+
+## §1. 元信息卡 (Meta-info Card)
+
+| Field | Value |
+---LAST 3 LINES---
+5. **Jukebox (Dhariwal 2020)** — 5B 参数音乐生成 (对照)
+6. **Music4ALL (Santana 2020)** — MERT-95M-public 用的 910h 公开数据
+7. **VocalSet (Wilkins 2018)** — 唱法分类数据集

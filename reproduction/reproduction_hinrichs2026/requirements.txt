@@ -1,0 +1,9 @@
+joblib
+numpy
+openpyxl
+pandas
+scipy
+scikit-learn
+soundfile
+tqdm
+xgboost

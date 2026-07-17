@@ -1,0 +1,19 @@
+KEY                            PDF(KB)  MD(L)  NOTE(L)  STATUS
+--------------------------------------------------------------------------------
+engel2020ddsp                   7267.9    405      424  OK OK OK
+hsu2021hubert                    365.7    410      376  OK OK OK
+lipman2023flowmatching         24557.7    870      410  OK OK OK
+le2023voicebox                  1963.8    765      378  OK OK OK
+song2023dspgan                   902.8    211      363  OK OK OK
+zhang2024tcsinger                725.5    397      340  OK OK OK
+zhang2024stylesinger            5884.2    446      337  OK OK OK
+zhang2024gtsinger               4701.4    489      292  OK OK OK
+shi2024ace                       105.3    219      299  OK OK OK
+mert2023                         945.0    501      339  OK OK OK
+--------------------------------------------------------------------------------
+TOTAL                           46.31MB   4713     3558
+
+Success rate (PDF+Note complete): 10/10 = 100%
+Average PDF size: 4741.9 KB
+Total MD lines: 4713
+Total Note lines: 3558 (356 avg per note)
