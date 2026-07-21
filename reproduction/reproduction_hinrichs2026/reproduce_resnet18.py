@@ -276,12 +276,14 @@ def train_fold(
     features: np.ndarray,
     feature_indices: np.ndarray,
     labels: np.ndarray,
+    production_ids: np.ndarray,
+    sources: np.ndarray,
     train_indices: np.ndarray,
     test_indices: np.ndarray,
     args: argparse.Namespace,
     device: torch.device,
 ) -> dict[str, object]:
-    seed_everything(seed)
+    seed_everything(seed, args.deterministic)
     train_loader = DataLoader(
         LogMelDataset(features, labels, train_indices, feature_indices),
         batch_size=args.batch_size,
@@ -310,7 +312,7 @@ def train_fold(
     )
     scaler = torch.amp.GradScaler("cuda", enabled=device.type == "cuda")
     model_kind = "pretrained" if args.pretrained else "scratch"
-    run_tag = f"{model_kind}_sr{args.sample_rate}_{args.duration:.1f}s"
+    run_tag = args.run_tag or f"{model_kind}_sr{args.sample_rate}_{args.duration:.1f}s"
     checkpoint = args.output_dir / f"resnet18_{run_tag}_fold{fold + 1}.pt"
     history = []
     start_epoch = 0
@@ -375,10 +377,17 @@ def train_fold(
             checkpoint_payload = {
                 "epoch": epoch,
                 "model": {key: value.detach().cpu() for key, value in model.state_dict().items()},
+                "optimizer": optimizer.state_dict(),
+                "scheduler": scheduler.state_dict(),
+                "scaler": scaler.state_dict(),
+                "rng_python": random.getstate(),
+                "rng_numpy": np.random.get_state(),
+                "rng_torch": torch.get_rng_state(),
+                "rng_cuda": torch.cuda.get_rng_state_all() if device.type == "cuda" else None,
                 "history": history,
                 "seed": seed,
                 "assumptions": vars(args),
-                "lightweight": True,
+                "lightweight": False,
             }
             temporary_checkpoint = checkpoint.with_suffix(checkpoint.suffix + ".tmp")
             torch.save(checkpoint_payload, temporary_checkpoint)
@@ -395,6 +404,21 @@ def train_fold(
     score = balanced_accuracy_score(true, predicted) * 100
     matrix = confusion_matrix(true, predicted, labels=range(len(LABELS)))
     print(f"fold {fold + 1}: test balanced accuracy={score:.2f}%", flush=True)
+
+    test_productions = production_ids[test_indices]
+    test_sources = sources[test_indices]
+    predictions_path = args.output_dir / f"resnet18_{run_tag}_fold{fold + 1}_predictions.csv"
+    pd.DataFrame(
+        {
+            "index": test_indices,
+            "production_id": test_productions,
+            "source": test_sources,
+            "true_label": [LABELS[index] for index in true.tolist()],
+            "predicted_label": [LABELS[index] for index in predicted.tolist()],
+            "predicted_index": predicted.tolist(),
+        }
+    ).to_csv(predictions_path, index=False)
+
     return {
         "fold": fold + 1,
         "seed": seed,
@@ -403,6 +427,7 @@ def train_fold(
         "balanced_accuracy_pct": float(score),
         "confusion_matrix": matrix.tolist(),
         "history": history,
+        "predictions_path": str(predictions_path.relative_to(args.output_dir)),
     }
 
 
@@ -427,6 +452,10 @@ def main() -> None:
     parser.add_argument("--weight-decay", type=float, default=1e-4)
     parser.add_argument("--pretrained", action="store_true")
     parser.add_argument("--resume", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--deterministic", action="store_true")
+    parser.add_argument("--split-strategy", choices=("stratified", "random"), default="stratified")
+    parser.add_argument("--run-tag", default=None)
+    parser.add_argument("--seed-source", default="preregistered-2026-07-20")
     args = parser.parse_args()
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -442,25 +471,34 @@ def main() -> None:
     label_to_int = {label: index for index, label in enumerate(LABELS)}
     labels = frame["annotated_mode"].map(label_to_int).to_numpy(dtype=np.int64)
     seeds = [int(value) for value in args.seeds.split(",")][: args.folds]
-    splits = make_group_splits(frame, seeds)
+    splits = make_group_splits(frame, seeds, strategy=args.split_strategy)
     for train_indices, test_indices in splits:
         train_groups = set(frame.iloc[train_indices]["production_id"])
         test_groups = set(frame.iloc[test_indices]["production_id"])
         if train_groups & test_groups:
             raise RuntimeError("production_id leakage detected")
+    if len(set(seeds)) != len(seeds):
+        raise RuntimeError(f"Duplicate seeds in pre-registered list: {seeds}")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if device.type == "cuda":
-        torch.backends.cudnn.benchmark = True
+        if args.deterministic:
+            torch.backends.cudnn.benchmark = False
+        else:
+            torch.backends.cudnn.benchmark = True
     print(
         f"device={device} gpu={torch.cuda.get_device_name(0) if device.type == 'cuda' else None} "
-        f"cache={features.shape} valid_features={len(feature_indices)} folds={args.folds}",
+        f"cache={features.shape} valid_features={len(feature_indices)} folds={args.folds} "
+        f"seeds={seeds} split_strategy={args.split_strategy} deterministic={args.deterministic}",
         flush=True,
     )
 
     fold_results = []
     model_kind = "pretrained" if args.pretrained else "scratch"
-    run_tag = f"{model_kind}_sr{args.sample_rate}_{args.duration:.1f}s"
+    run_tag = args.run_tag or f"{model_kind}_sr{args.sample_rate}_{args.duration:.1f}s"
+    args.run_tag = run_tag
+    production_ids = frame["production_id"].to_numpy()
+    sources = frame["source"].to_numpy()
     for fold, ((train_indices, test_indices), seed) in enumerate(zip(splits, seeds)):
         fold_results.append(
             train_fold(
@@ -469,6 +507,8 @@ def main() -> None:
                 features,
                 feature_indices,
                 labels,
+                production_ids,
+                sources,
                 train_indices,
                 test_indices,
                 args,
@@ -527,6 +567,18 @@ def main() -> None:
             "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else None,
         },
         "folds": fold_results,
+        "folds_metadata": {
+            "seed_source": args.seed_source,
+            "split_strategy": args.split_strategy,
+            "seeds": seeds,
+            "test_productions_per_fold": [len(set(frame.iloc[test_idx]["production_id"])) for _, test_idx in splits],
+            "test_rows_per_fold": [len(test_idx) for _, test_idx in splits],
+            "train_rows_per_fold": [len(train_idx) for train_idx, _ in splits],
+        },
+        "test_label_distribution_per_fold": [
+            dict(sorted(pd.Series(frame.iloc[test_idx]["annotated_mode"]).value_counts().to_dict().items()))
+            for _, test_idx in splits
+        ],
     }
     output_json = args.output_dir / f"resnet18_{run_tag}_results.json"
     output_json.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")

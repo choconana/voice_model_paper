@@ -1,7 +1,7 @@
 # Tier_B 精读笔记索引
 
 > **范围**：Tier B 声学/评测/数据/技巧检测 论文笔记（与 `cvt_evt_literature.bib` 中的 Tier A 补遗 + `cvt_evt_literature_ai.bib` Tier B 子集对应）。
-> **总数**：20 篇（精读日期 2026-07-13）。
+> **总数**：23 篇（精读日期 2026-07-21，新增 3 篇 conditioning 方法论通用方法：Perez 2018 FiLM / Houlsby 2019 Adapter / Pasad 2023 SSL layer-wise）。
 > **与综述对齐**：`../CVT_EVT_LITERATURE_SURVEY.md` §16.6-§16.9 + §19 BibTeX 章节。
 
 ## 子目录结构
@@ -13,6 +13,7 @@
 | `02_glottal_source_fundamentals/` | §19.L 源滤波经典 | 6 | **声门源物理基础** — GIF/IAIF/LF/Kreiman 系列/Garellek 模型 |
 | `03_singing_technique_detection/` | §19.G VocalSet ML | 1 | **歌唱技巧自动检测** — PrimaDNN' (J-POP 9 技巧) |
 | `04_singing_datasets/` | §19.F Datasets | 4 | **歌唱数据集** — OpenSinger/PopCS-NSVB/NHSS/KVT |
+| `05_conditioning_methods/` | §19.Y 新增 (conditioning 方法论) | 3 | **通用 conditioning 方法论** — FiLM 注入 / Adapter bottleneck / SSL layer-wise 诊断 (用于 CVT mode 注入 TechSinger / DiffSinger / HuBERT) |
 
 ## 一图流：`voice_models` 项目对接
 
@@ -112,6 +113,29 @@
 - 综述 §19 L (源滤波经典)：本目录 `02_glottal_source_fundamentals/`
 - 综述 §19 M (声学分析工具)：本目录 `01_feature_extraction_toolkit/`
 - 综述 §19 V (评测/基准)：本目录 `00_metrics_benchmarks/`
+
+### `05_conditioning_methods/` — CVT 接入通用方法论 (3 篇, 2026-07-21 新增)
+
+> **目的**：为 `voice_models` 项目把 CVT 4-mode（hold, twang, metal）接入 TTS / ASR / TechSinger / DiffSinger 等声学模型，提供**通用方法论依据**——FiLM 注入 / Adapter bottleneck / SSL layer-wise 诊断这三条机制已被 Tier_A 笔记 `hinrichs2026cvt_dataset.md §10/§11` 与 `techsinger2025.md §0/§4.2` 中"路径 A: Adapter 注入"与"FiLM 连续注入"两条建议所预设，本目录完成 theory support。
+
+| bibkey | 年 | 类别 | 与 voice_models 项目的接口 |
+|---|---|---|---|
+| `perez2018film` | 2018 | FiLM (AAAI) | `γ,β = f((h,t,m))` 注入 CNN/Transformer 通道级 affine；CBN 在 1D singing frame 上的"feature-wise"语义需重审（笔记 §1 caveat ②） |
+| `houlsby2019adapter` | 2019 | Adapter (ICML) | (h,t,m) → bottleneck-down → nonlinearity → up-project + residual；插入 TechSinger cross-attn + FFN 之后、DiffSinger FFN 之后；建议 size 64（Houlsby Table 1） |
+| `pasad2023layerwise` | 2023 | SSL layer-wise (ICASSP) | PWCCA 工具为 HuBERT / WavLM / MERT 各层在 voice_models CVT mode 上的"哪一层最优"提供工程选层依据；建议扩展到 singing domain（Pasad 全评测 LibriSpeech） |
+
+**对 voice_models 项目的统一接口**：
+
+```
+audio → HuBERT-layer-N → mode regressor → (h,t,m) ∈ ℝ³
+                                          ↓
+                                  [FiLM 注入] (Perez 2018)
+                                  或 [Adapter bottleneck] (Houlsby 2019)
+                                          ↓
+                          [TechSinger / DiffSinger decoder]
+```
+
+引用本目录时，建议同时引用三篇 + Hinrichs 2026 §10.1 + TechSinger 2025 §4.2，形成"SSL 选层 + FiLM/Adapter 注入 + 连续 mode 表征"的完整 conditioning 三件套。
 
 ## 后续待精读（AI 库 Tier B，未在本目录）
 

@@ -4,6 +4,8 @@
 > **BibTeX 文件**: [`cvt_evt_literature.bib`](./cvt_evt_literature.bib)（声学核心 **102** 篇）+ [`cvt_evt_literature_ai.bib`](./cvt_evt_literature_ai.bib)（AI 扩展 **96** 篇）= **198 篇**  
 > **生成日期**: 2026-07-09（v8 EVT 补遗 — 加 `yanagisawa1989aryepiglottic` / `barone2019estill_acoustic` / `grillo2021gvptm_evt`；前 v7 已含 aaen2019laryngeal_tilt 等 Tier A 精读）
 > **关联项目**: `Retrieval-based-Voice-Conversion-WebUI/cvt_analyse/`
+>
+> **关联应用文档**: [`CVT_ACOUSTIC_MODEL_APPLICATIONS.md`](./CVT_ACOUSTIC_MODEL_APPLICATIONS.md)（声学模型 × 商业化接缝工程化）
 
 ---
 

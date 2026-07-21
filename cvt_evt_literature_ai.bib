@@ -879,3 +879,53 @@
   doi       = {10.1609/aaai.v33i01.33016706},
   note      = {Tier C 纯 TTS：Transformer 替代 Tacotron2 RNN}
 }
+
+% --- 补遗：通用 conditioning 方法论 (2026-07-21) ---
+% 用途：用于 CVT mode (h,t,m) 注入声学模型（TTS/ASR/SVS）
+%      Hinrichs 2026 / TechSinger / voice2mode 2026 已用其核心思想
+
+@inproceedings{perez2018film,
+  author    = {Perez, Ethan and Strub, Florian and de Vries, Harm and Dumoulin, Vincent and Courville, Aaron C.},
+  title     = {{FiLM}: Visual Reasoning with a General Conditioning Layer},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2018},
+  pages     = {3942--3951},
+  doi       = {10.1609/AAAI.V32I1.11671},
+  eprint    = {1707.03017},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url       = {https://arxiv.org/abs/1707.03017},
+  code      = {https://github.com/ethanjperez/film},
+  note      = {Tier B 通用 ML：feature-wise affine conditioning 原型；hinrichs2026 §10.1 直接复用为 mode 注入机制。License: CC-BY 4.0 (AAAI/arXiv) + MIT (code)}
+}
+
+@inproceedings{houlsby2019adapter,
+  author    = {Houlsby, Neil and Giurgiu, Andrei and Jastrzebski, Stanislaw and Morrone, Bruna and de Laroussilhe, Quentin and Gesmundo, Andrea and Attariyan, Mona and Gelly, Sylvain},
+  title     = {Parameter-Efficient Transfer Learning for {NLP}},
+  booktitle = {Proceedings of the 36th International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {97},
+  pages     = {2790--2799},
+  year      = {2019},
+  publisher = {PMLR},
+  eprint    = {1902.00751},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url       = {http://proceedings.mlr.press/v97/houlsby19a.html},
+  note      = {Tier B 通用 ML：bottleneck adapter 原型；可作 CVT mode adapter 注入 TechSinger / DiffSinger decoder。License: PMLR open (verbatim reuse allowed) + arXiv non-exclusive}
+}
+
+@inproceedings{pasad2023layerwise,
+  author    = {Pasad, Ankita and Shi, Bowen and Livescu, Karen},
+  title     = {Comparative Layer-Wise Analysis of Self-Supervised Speech Models},
+  booktitle = {IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
+  year      = {2023},
+  pages     = {1--5},
+  doi       = {10.1109/ICASSP49257.2023.10094644},
+  eprint    = {2211.03929},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url       = {https://arxiv.org/abs/2211.03929},
+  code      = {https://github.com/ankitapasad/layerwise-analysis},
+  note      = {Tier B 通用 SSL：CCA-based layer-wise 工具；指导选 HuBERT layer 用于 mode regressor；与 hsu2021hubert / voice2mode2026 同源。License: arXiv non-exclusive（IEEE 完整版权约束正文翻译）}
+}
