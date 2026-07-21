@@ -304,22 +304,40 @@ source audio → HuBERT-layer-7 → mode classifier → mode_id ∈ {0,1,2,3}
 | 6 维 Sundberg | 与 Sundberg 兼容 | 6 维训练负担 + 同样无 ground truth | ❌ |
 | 预训练 continuous latent | 不需标注 | 不可解释 + 训练负担大 | ❌ |
 
-#### 4.1.2 mode encoder（mode regressor 选型，2026-07-21 v3 修订）
+#### 4.1.2 mode encoder（mode regressor 选型，2026-07-21 v3.1 修订）
 
 ```python
 class ModeEncoder(nn.Module):
-    """HuBERT-7 backbone + 4-mode 主 + 11 回归 + 3 离散 = 14 维多任务 head"""
+    """HuBERT-7 backbone + 14 head 多输出预测器（1 主 + 11 回归 + 3 离散）"""
     def __init__(self):
         self.hubert = HubertModel.from_pretrained("facebook/hubert-base-ls960")
         d = 768
-        # 主任务
-        self.head_mode_class = nn.Linear(d, 4)        # 4-mode CE
-        # 11 维算法反推回归 head + 3 维 CE head（详见 §6.1 v3）
+        # 主任务（35% 权重）
+        self.head_mode_class = nn.Linear(d, 4)            # 4-mode CE（路由）
+        # 商业核心（×4 × 8-10% 权重，详见 §6.1 v3.1）
+        self.head_pitch    = nn.Linear(d, 1)              # pitch_Hz (RMVPE)
+        self.head_loudness = nn.Linear(d, 1)              # loudness_dB (pyloudnorm)
+        self.head_hnr      = nn.Linear(d, 1)              # HNR (Praat)
+        self.head_alpha    = nn.Linear(d, 1)              # α-ratio (sol2023)
+        # 中等（×2 × 5% 权重）
+        self.head_spectral_tilt = nn.Linear(d, 1)
+        self.head_lt_high  = nn.Linear(d, 4)              # 4 bins
+        # 辅助（×5 × 2-3% 权重）
+        self.head_wsn      = nn.Linear(d, 64)
+        self.head_mps      = nn.Linear(d, 32)
+        self.head_sffcc    = nn.Linear(d, 13)
+        self.head_formant_ratio = nn.Linear(d, 1)
+        self.head_duration = nn.Linear(d, 1)
+        # 离散辅助（×3 × 1-3% 权重）
+        self.head_vowel    = nn.Linear(d, len(VOWEL_VOCAB))
+        self.head_mic      = nn.Linear(d, 4)
+        self.head_singer   = nn.Linear(d, 4)
         # 注意：head_reg 用于 (h,t,m) 已删除——三轴不作训练目标
-        # ... 其余辅助 head 见 §6.1
 ```
 
 **关键 audit**（Pasad 2023 笔记）：选 layer **7**（CCA-phone 峰值）比 voice2mode2026 用的 layer 5 更优。
+
+> **修订（2026-07-21 v3.1）**：v3 是"4-mode 主 + 11 回归 + 3 离散 = 14 维多任务"；**v3.1 进一步明确商业优先权重分配**：主任务 35% + 商业核心 4 维 × 8-10% + 中等 2 维 × 5% + 辅助 5 维 × 2-3% + 离散 3 维 × 1-3% = 100%。详见 §6.1 v3.1。
 
 > **修订（2026-07-21 v2 → v3）**：v2 是"单 head 4-mode 分类"（最简单的 baseline）；**v3 升级为"4-mode 主 + 11 回归 + 3 离散 = 14 维多任务"**——11 个回归 head 都是算法可算的物理先验（pitch / loudness / HNR / spectral_tilt / LTAS-4bins / α-ratio / WSN / MPS / SFFCC / singer_formant），不依赖任何人工标注。详见 §6.1 v3。
 
@@ -414,10 +432,34 @@ Stage 1 (offline, 一次性):
            SFFCC: scipy (kadiri2018phonation_sffcc)
            singer_formant: librosa (thuesen2017curbing §5)
            vowel/mic/singer: Whisper / 文件名
-  loss: 0.50·CE(mode_id)                                     # 主任务
-       + 0.05·MSE × 11 个连续值 head                          # 辅助 regression
-       + 0.03·CE(vowel) + 0.02·CE(mic) + 0.02·CE(singer)     # 辅助 CE
+  loss (v3.1 商业优先权重, 总和 = 100%):
+       0.35·CE(mode_id)                                      # 主任务（路由）
+     + 0.10·MSE(pitch_Hz)                                    # 商业核心 1
+     + 0.10·MSE(loudness_dB)                                 # 商业核心 2
+     + 0.08·MSE(hnr)                                         # 商业核心 3
+     + 0.08·MSE(alpha_ratio)                                 # 商业核心 4
+     + 0.05·MSE(spectral_tilt)                               # 中等
+     + 0.05·MSE(lt_high)                                     # 中等 (4 bins)
+     + 0.03·MSE(wsn) + 0.03·MSE(mps) + 0.03·MSE(sffcc)       # 深度特征
+     + 0.03·MSE(formant_ratio) + 0.02·MSE(duration)          # 辅助
+     + 0.03·CE(vowel) + 0.01·CE(mic) + 0.01·CE(singer)       # 离散辅助
   output: mode_encoder.pt (~1.5M params, 350MB)
+
+> **修订（2026-07-21 v3.1 商业优先权重）**：
+>
+> 1. **mode_id 权重从 50% → 35%**（仍是最高），让出 15pp 给 4 个商业核心 head
+> 2. **4 个商业核心权重 ×2**：pitch / loudness 从 5% → 10%（音域扩展 + 动态范围是 RVC / SVC / TTS 的核心 KPI）
+> 3. **HNR / α-ratio 从 5% → 8%**（声门闭合 + 金属感连续控制是数字人 / 客服的核心）
+> 4. **深度特征（WSN / MPS / SFFCC）从 5% × 3 → 3% × 3**（次要，但仍贡献）
+> 5. **抗偏置（mic / singer）从 2% → 1%**（够了）
+> 6. **总权重 = 100%**（v3 是 113%，有冗余）
+>
+> **核心论据（Kendall 2018 + Caruana 1997）**：
+> - 商业价值高（pitch / loudness / HNR / α-ratio）+ 难度低 → 高权重
+> - 商业价值中（vowel / spectral_tilt / LTAS）→ 中权重
+> - 商业价值低（mic / singer）但有抗偏置价值 → 低权重
+>
+> 详见 §6.1 v3.1。
 
 > **修订（2026-07-21 v3）**：原 v2 是 4-mode 主 + 6 辅助（pitch/loudness/duration/vowel/mic/singer）；
 > 现扩到 **4-mode 主 + 14 辅助**（11 回归 + 3 离散）。新增的 8 个算法可算特征来自项目精读的 5 篇权威论文：
@@ -429,7 +471,7 @@ Stage 1 (offline, 一次性):
 > - MPS 32-dim (access2023phonation_mps 2023 IEEE Access: 优于 glottal)
 > - SFFCC 13-dim (kadiri2018phonation_sffcc 2018: 4-mode F1 > 0.85)
 > - singer_formant_ratio (thuesen2017curbing §5: C 在 3 kHz 缺失)
-> 辅助 ground truth 全部从 WAV 算法反推，**不依赖任何额外人工标注**。详见 §6.1 修订 v3。
+> 辅助 ground truth 全部从 WAV 算法反推，**不依赖任何额外人工标注**。详见 §6.1 修订 v3.1。
 
 Stage 2 (mode-aware 蒸馏, 一次性或每 LLM 新版本一次):
   src: 任意 SVS/SVC 数据集，自动 mode label
@@ -843,27 +885,30 @@ src: Hinrichs 2026 v2 (Zenodo 14276415) WAV + 标注
   - 11 维算法反推特征：pitch / loudness / duration / HNR / spectral_tilt / LTAS-4bins / α-ratio / WSN / MPS / SFFCC / singer-formant
   - 3 维离散辅助：vowel / mic / singer（全部算法/文件名反推）
 
-model: HuBERT-base layer-7 + 多任务 head（4-mode 主 + 11 回归 + 3 离散）
-loss: 0.5·CE(mode_id)                     # 主任务（最大权重）
-    + 0.05·MSE(pitch_Hz)
-    + 0.05·MSE(loudness_dB)
-    + 0.05·MSE(duration_s)
-    + 0.05·MSE(hnr)
-    + 0.05·MSE(spectral_tilt)
-    + 0.05·MSE(lt_high)                   # 4 bins
-    + 0.05·MSE(alpha_ratio)
-    + 0.05·MSE(wsn)                       # 64-dim
-    + 0.05·MSE(mps)                       # 32-dim
-    + 0.05·MSE(sffcc)                     # 13-dim
-    + 0.05·MSE(formant_ratio)
-    + 0.03·CE(vowel_ipa)
-    + 0.02·CE(mic_id)                     # mic-augmentation regularizer
-    + 0.02·CE(singer_id)                  # singer-balanced sampling regularizer
+model: HuBERT-base layer-7 + 多任务 head（4-mode 主 + 11 回归 + 3 离散 = 14 head 多输出预测器）
+loss (v3.1 商业优先权重, 总和 = 100%):
+    0.35·CE(mode_id)                                      # 主任务（路由，仍是最高）
+  + 0.10·MSE(pitch_Hz)                                    # 商业核心 1（音域扩展）
+  + 0.10·MSE(loudness_dB)                                 # 商业核心 2（动态范围）
+  + 0.08·MSE(hnr)                                         # 商业核心 3（声门闭合）
+  + 0.08·MSE(alpha_ratio)                                 # 商业核心 4（金属感）
+  + 0.05·MSE(spectral_tilt)                               # 中等（声线明暗）
+  + 0.05·MSE(lt_high)                                     # 中等 (4 bins LTAS)
+  + 0.03·MSE(wsn)                                         # 深度特征 1 (reddy2024)
+  + 0.03·MSE(mps)                                         # 深度特征 2 (access2023)
+  + 0.03·MSE(sffcc)                                       # 深度特征 3 (kadiri2018)
+  + 0.03·MSE(formant_ratio)                               # singer formant
+  + 0.02·MSE(duration_s)                                  # 时长
+  + 0.03·CE(vowel_ipa)                                    # 元音控制
+  + 0.01·CE(mic_id)                                       # mic-augmentation regularizer
+  + 0.01·CE(singer_id)                                    # singer-balanced sampling regularizer
 
-output: mode_encoder.pt (~1.5M params, 350MB)
+output: mode_encoder.pt (~1.5M params, 350MB) — 14 head × 14 能力
 ```
 
-**多任务 head 代码骨架（v3）**：
+> **修订（2026-07-21 v3.1）**：原 v3 权重是 50% 主 + 11 × 5% 辅 + 3 × 2% 抗偏置 = 113%（冗余）；改为 **35% 主 + 4 商业核心 × 8-10% + 中等 × 5% + 辅助 × 2-3% + 抗偏置 × 1% = 100%**。**核心论据**：商业价值高（pitch / loudness / HNR / α-ratio）+ 难度低（算法免费且准）→ 高权重（Kendall 2018）。详见 §6.1 v3.1。
+
+**多任务 head 代码骨架（v3.1）**：
 
 ```python
 class ModeEncoder(nn.Module):
@@ -893,6 +938,7 @@ class ModeEncoder(nn.Module):
         self.head_singer   = nn.Linear(d, 4)
 
 class CVTTrainingLoss(nn.Module):
+    """v3.1 商业优先权重方案：35% 主 + 4 商业核心 × 8-10% + 中等 × 5% + 辅助 + 抗偏置 = 100%"""
     def __init__(self):
         self.ce_mode    = nn.CrossEntropyLoss()
         self.mse        = nn.MSELoss()
@@ -901,21 +947,26 @@ class CVTTrainingLoss(nn.Module):
         self.ce_singer  = nn.CrossEntropyLoss()
 
     def forward(self, outs, targets):
-        return (0.50 * self.ce_mode(outs['mode_logits'], targets['mode_id'])
-              + 0.05 * self.mse(outs['pitch_pred'].squeeze(-1), targets['pitch_hz'])
-              + 0.05 * self.mse(outs['loudness_pred'].squeeze(-1), targets['loudness_db'])
-              + 0.05 * self.mse(outs['duration_pred'].squeeze(-1), targets['duration_s'])
-              + 0.05 * self.mse(outs['hnr_pred'].squeeze(-1), targets['hnr'])
+        return (0.35 * self.ce_mode(outs['mode_logits'], targets['mode_id'])        # 主任务 35%（路由）
+              # === 商业核心（pitch / loudness / HNR / α-ratio）===
+              + 0.10 * self.mse(outs['pitch_pred'].squeeze(-1), targets['pitch_hz'])     # 音域扩展
+              + 0.10 * self.mse(outs['loudness_pred'].squeeze(-1), targets['loudness_db']) # 动态范围
+              + 0.08 * self.mse(outs['hnr_pred'].squeeze(-1), targets['hnr'])            # 声门闭合
+              + 0.08 * self.mse(outs['alpha_pred'].squeeze(-1), targets['alpha_ratio'])  # 金属感
+              # === 中等（声线明暗 / 频谱精细）===
               + 0.05 * self.mse(outs['spectral_tilt_pred'].squeeze(-1), targets['spectral_tilt'])
               + 0.05 * self.mse(outs['lt_high_pred'], targets['lt_high'])  # 4 bins
-              + 0.05 * self.mse(outs['alpha_pred'].squeeze(-1), targets['alpha_ratio'])
-              + 0.05 * self.mse(outs['wsn_pred'], targets['wsn'])  # 64-dim
-              + 0.05 * self.mse(outs['mps_pred'], targets['mps'])  # 32-dim
-              + 0.05 * self.mse(outs['sffcc_pred'], targets['sffcc'])  # 13-dim
-              + 0.05 * self.mse(outs['formant_ratio_pred'].squeeze(-1), targets['formant_ratio'])
+              # === 辅助（深度特征 + 物理细节）===
+              + 0.03 * self.mse(outs['wsn_pred'], targets['wsn'])          # 64-dim
+              + 0.03 * self.mse(outs['mps_pred'], targets['mps'])          # 32-dim
+              + 0.03 * self.mse(outs['sffcc_pred'], targets['sffcc'])      # 13-dim
+              + 0.03 * self.mse(outs['formant_ratio_pred'].squeeze(-1), targets['formant_ratio'])
+              + 0.02 * self.mse(outs['duration_pred'].squeeze(-1), targets['duration_s'])
+              # === 元音 + 抗偏置 ===
               + 0.03 * self.ce_vowel(outs['vowel_logits'], targets['vowel_id'])
-              + 0.02 * self.ce_mic(outs['mic_logits'], targets['mic_id'])
-              + 0.02 * self.ce_singer(outs['singer_logits'], targets['singer_id']))
+              + 0.01 * self.ce_mic(outs['mic_logits'], targets['mic_id'])
+              + 0.01 * self.ce_singer(outs['singer_logits'], targets['singer_id']))
+              # 总和 = 0.35 + 4×商业核心 + 5×中等 + 5×辅助 + vowel + 2×抗偏置 = 100%
 ```
 
 **为什么扩到 11 维能进一步提 4-mode 准确率**：
