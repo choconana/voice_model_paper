@@ -1,0 +1,41 @@
+{
+  "audio": "D:\\projects\\codes\\voice_models\\Retrieval-based-Voice-Conversion-WebUI\\cvt_analyse\\hinrichs_mixed\\instrument_M500003uEbEr0jcW7c.mp3.reformatted.wav_10.mp3",
+  "duration_total_sec": 315.4068125,
+  "n_windows": 156,
+  "window_sec": 5.0,
+  "hop_sec": 2.0,
+  "inference_time_sec": 2.6404361724853516,
+  "ms_per_window": 16.925872900547123,
+  "checkpoint": "D:\\projects\\codes\\voice_models\\paper\\reproduction\\reproduction_hinrichs2026\\model\\outputs_full\\best.pt",
+  "val_mode_acc_trained": 0.7740458015267175,
+  "mode_distribution": {
+    "Neutral": 138,
+    "Edge": 10,
+    "Curbing": 5,
+    "Overdrive": 3
+  },
+  "mode_duration_sec": {
+    "Neutral": 276.0,
+    "Edge": 20.0,
+    "Curbing": 10.0,
+    "Overdrive": 6.0
+  },
+  "mode_duration_pct": {
+    "Neutral": 87.50603635106961,
+    "Edge": 6.341017126889104,
+    "Curbing": 3.170508563444552,
+    "Overdrive": 1.9023051380667308
+  },
+  "pitch_range_hz": [
+    150.76560974121094,
+    419.7146987915039
+  ],
+  "pitch_mean_hz": 234.1560128999826,
+  "loudness_range_db": [
+    -67.38786792755127,
+    -19.268299341201782
+  ],
+  "loudness_mean_db": -31.806893402567276,
+  "hnr_mean_db": 14.482790986243158,
+  "alpha_mean_db": -31.66672523892843
+}

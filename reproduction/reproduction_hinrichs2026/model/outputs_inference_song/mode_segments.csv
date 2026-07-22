@@ -1,0 +1,16 @@
+mode,start_sec,end_sec,duration_sec
+Edge,2.5,12.5,10.0
+Neutral,12.5,68.5,56.0
+Curbing,68.5,72.5,4.0
+Neutral,72.5,126.5,54.0
+Edge,126.5,128.5,2.0
+Overdrive,128.5,132.5,4.0
+Neutral,132.5,138.5,6.0
+Edge,138.5,140.5,2.0
+Curbing,140.5,144.5,4.0
+Neutral,144.5,176.5,32.0
+Curbing,176.5,178.5,2.0
+Neutral,178.5,288.5,110.0
+Edge,288.5,294.5,6.0
+Overdrive,294.5,296.5,2.0
+Neutral,296.5,312.5,16.0
