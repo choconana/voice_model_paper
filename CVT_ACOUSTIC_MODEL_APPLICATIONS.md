@@ -104,6 +104,12 @@
 - TechSinger / StyleSinger / GTSinger 自报 "7-technique / 6-technique / 9-语" SOTA，但**未涵盖 CVT 4-mode**
 - 项目主线 Hinrichs 4-mode classifier 当 TechSinger / GTSinger 训练时的 auxiliary loss，**预期 MOS-Q +0.3-0.6**
 
+**TechSinger (AAAI 2025) 详细接入分析**：见 `notes/Tier_A_core/guo2025techsinger.md`
+- **架构对应**：TechSinger Technique Detector ≈ mode_encoder（SSL backbone + 多分类头）
+- **唱法映射**：breathy / strong / falsetto / mixed voice / bubble / pharyngeal / vibrato ↔ CVT Neutral / Curbing / Overdrive / Edge + (breathy / pressed / metal)
+- **复用路径**：① 跑 baseline（半天）② 用 mode_encoder 替换 detector（1-2 天）③ GTSinger 训 mode_encoder 解决跨歌手泛化（1 周）
+- **零成本兼容**：mode_encoder 输出可后处理映射成 TechSinger 7 唱法（详见笔记 §6 映射表）
+
 ---
 
 ### 2.3 SVC（歌声转换）—— 🏆 CVT 介入 ROI 最高
