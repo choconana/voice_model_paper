@@ -1084,6 +1084,85 @@ class CVTFiLM(nn.Module):
 
 **caveat**（Perez 2018）：FiLM "feature-wise" 在 2D (B,C,H,W) 与 1D singing (B,T, hidden) 上维度语义不同，mel-spec 上 channel-axis 而非 time-axis。**修订（2026-07-21 v3.1）**：原版 FiLM 输入维度从 3 / 4 改为完整 14 维 CVT 控制向量——精确控制 γ 和 β 在频谱 / 时间 / 通道三个维度的调制。
 
+#### 6.2.1 ⚠️ 失败案例库（2026-07-23）：CosyVoice + 穷人 FiLM 路线 = 不可行
+
+> **结论**：用 monkey-patch 在 CosyVoice-300M-Instruct 的 `MaskedDiffWithXvec.spk_embed_affine_layer` 后并联 `Linear(14→80)` 注入 mode_encoder 14 维输出，**强度 sweep 5/50 都不可用**——生成的 wav **完全失去 TTS 人声段**，只剩 prompt 元音的稳态延展（用户亲耳确认）。
+>
+> **失败根因**：speaker embedding 在 CosyVoice flow 里**不是音色 hint** 而是解码的核心 condition——把它推飞后，flow 的 denoiser 就会丢失对 LLM speech-token 输出的响应，**只剩 prompt-style 稳态**。post-hoc 改 spk embedding 对 CosyVoice 是 destructive 的。
+>
+> **可迁移教训**：
+> 1. CosyVoice 这类**已定型结构的普通话 TTS** 上做 post-hoc conditioning 注入，**不训练是行不通的**——要么用 native cond 接口训练，要么换原生 SVS 模型
+> 2. 在**没有训练**的前提下，试图"绕过训练"是通过"绕过结构"完成的——这条 route 几乎不可能
+>
+> **下一步决策**：
+> - 取消 `CosyVoice + FiLM` 的 Tier 2 试探路线
+> - Tier 1 路径改为 **DiffSinger / TechSinger 这类**原生 mode injection 的 SVS 模型（已有 `paper/notes/Tier_A_core/guo2025techsinger.md` 评估作为候选）
+>
+> **完整笔记**：`paper/notes/_ad_hoc/film_cosyvoice_mode14_2026-07-23.md`（含 8 个 verified prompt 的完整数据 + 算法验证 + 失败分析）
+
+#### 6.2.2 CosyVoice-Instruct 声学能力地图（2026-07-23）
+
+> **动机**：FiLM 路线已证伪，下一步是要知道 CosyVoice-300M-Instruct 的 `instruct` 通道**自身到底能改哪些声学维度**——这决定后续 adapter / ControlNet / mapping-model 路线是否还有意义。
+
+##### 实验设计
+
+- 12 条 instruct（prosody / quality / age / emotion），TTS 文本**完全相同**，spk 默认 `中文男`（1 个 sanity 用女）
+- 每个 wav 用 `parselmouth` + `pyloudnorm` 提 **F0 中位 / HNR / LUFS / spectral tilt** 4 个客观维度
+- 与 `baseline_calm`（"calm, plain, conversational tone"）做 delta
+
+##### 量化结果（vs male baseline_calm）
+
+| Case | ΔF0 (Hz) | ΔHNR (dB) | ΔLUFS | 触动维度 |
+|---|---:|---:|---:|---|
+| fast_high_energy | +2 | -1.2 | **+4.0** | 仅响度 |
+| slow_low_pitch | -18 | +0.4 | **+3.7** | 仅响度（听感是慢不是低） |
+| whispery_soft | **+108** | **+3.7** | +2.8 | F0 + HNR + 响度 |
+| harsh_annoying | -7 | -1.1 | +2.9 | 仅响度 |
+| gentle_warm | -22 | -0.8 | +1.8 | ❌ 几乎没动 |
+| child_high_pitch | **+109** | **+4.0** | +3.3 | F0 + HNR + 响度 |
+| elderly_low_slow | -20 | **-2.2** | +3.8 | HNR + 响度 |
+| angry_sharp | **+98** | **+2.4** | **+4.5** | F0 + HNR + 响度 |
+| sad_subdued | **+108** | **+3.4** | +3.8 | F0 + HNR + 响度 |
+| excited_upbeat | -11 | -1.9 | +2.7 | 仅响度 |
+| baseline_female | -16 | -0.6 | **+5.0** | 仅响度（音色） |
+
+##### 结论 1：CosyVoice-Instruct 是「开关」而非「旋钮」
+
+**能做的**：
+1. **F0 离散跳变 ~±100 Hz**（一旦触发"强烈情绪 / 角色"关键词，音高整体抬一档）
+2. **响度可控**（LUFS 偏移 -20 → -15 一档）
+3. **HNR 跟随 F0 联动**（高 F0 → 高 HNR）
+4. **spk 切换有效**（音色层面男女有明显差）
+
+**不能做的**：
+1. **精细 F0 控制**（做不到"我要 175 Hz 准确输出"，只能粗调到 ~225 Hz 或 ~100 Hz 两档）
+2. **气声 / 沙哑 / 鼻音 / 喉化**等语音质量变化（whispery_soft 跳到高 F0 但不是气声；harsh_annoying 只是音量变化没有沙哑）
+3. **monotone / 平直 / 微扰**等 prosody 细节
+
+##### 结论 2：路线收敛
+
+| 路线 | 是否还需要 | 备注 |
+|---|---|---|
+| A. CosyVoice-Instruct 自带能力 | ✅ 已用尽 | capability map 见 `paper/notes/_ad_hoc/cosyvoice_acoustic_map_2026-07-23.md` |
+| B. 穷人 FiLM 注入 | ❌ 已证伪（§6.2.1） | post-hoc 改 spk embedding 对 CosyVoice destructive |
+| C. mode_encoder 14-dim → CosyVoice 自然语言 instruct 中间映射 | ✅ **唯一可行** | 把 14 维向量翻成 LLM 能听懂的中文 prompt，**不改 CosyVoice 权重** |
+| D. native mode injection in SVS（TechSinger） | ✅ 与 C 并行 | 见 `paper/notes/Tier_A_core/guo2025techsinger.md` |
+
+##### 结论 3：C 路线的最小可执行方案
+
+- 训练一个**小映射模型** `f: R^14 → 自然语言 instruct`，目标 = 让 CosyVoice 复现 mode_encoder 输出
+- 数据合成：用 Hinrichs 4-mode 标注 × 文本 prompt 模板 → LLM（GPT/Claude）生成 1k–10k 条 (mode vector, instruct text) 对
+- 训练目标：CosyVoice 输出 wav 经 mode_encoder 解码，**和输入 mode vector 一致**
+- 数据需求**最低**、不修改 CosyVoice、可在 5060 上 1 周训完
+
+##### 完整数据
+
+- 12 个 wav：`CosyVoice/outputs/cvt_acoustic_map/*.wav`
+- 4 维数值表：`CosyVoice/outputs/cvt_acoustic_map/audit.csv`
+- 可视化：`CosyVoice/outputs/cvt_acoustic_map/acoustic_map.png`
+- 脚本：`CosyVoice/cvt_acoustic_map.py` / `CosyVoice/audit_acoustic_map.py` / `CosyVoice/plot_acoustic_map.py`
+- 笔记：`paper/notes/_ad_hoc/cosyvoice_acoustic_map_2026-07-23.md`
+
 ### 6.3 mode interpolation & CFG
 
 > 修订（2026-07-21）：mode 插值不再用 (h,t,m) 连续空间，改用 **4-mode embedding 上的凸组合**——这是离散 4-mode 框架下唯一可微的"插值"形式。
