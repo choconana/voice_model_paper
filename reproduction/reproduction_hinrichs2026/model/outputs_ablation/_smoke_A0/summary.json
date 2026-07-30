@@ -1,0 +1,17 @@
+{
+  "output_dir": "outputs_ablation\\_smoke_A0",
+  "best_epoch": 1,
+  "best_val_loss": 0.4482593880739154,
+  "best_val_mode_acc": 0.7745547073791349,
+  "best_val_balanced_acc": 0.6277151878885793,
+  "best_val_macro_f1": 0.642810258926077,
+  "mode_weight": 0.35,
+  "disabled_heads": [],
+  "val_subjects": [
+    "s4"
+  ],
+  "seed": 42,
+  "total_time_min": 7.759926664829254,
+  "n_train": 11370,
+  "n_val": 1965
+}

@@ -1,0 +1,17 @@
+{
+  "output_dir": "d:\\projects\\codes\\voice_models\\paper\\reproduction\\reproduction_hinrichs2026\\model\\outputs_ablation\\B0_w035_balanced",
+  "best_epoch": 5,
+  "best_val_loss": 0.2625646919547441,
+  "best_val_mode_acc": 0.8783783783783784,
+  "best_val_balanced_acc": 0.8575399287130083,
+  "best_val_macro_f1": 0.8538311396345984,
+  "mode_weight": 0.35,
+  "disabled_heads": [],
+  "val_subjects": [
+    "s4"
+  ],
+  "seed": 42,
+  "total_time_min": 0.007786325613657634,
+  "n_train": 12003,
+  "n_val": 1332
+}

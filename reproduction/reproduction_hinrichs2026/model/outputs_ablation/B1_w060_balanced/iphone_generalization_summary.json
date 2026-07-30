@@ -1,0 +1,81 @@
+{
+  "checkpoint": "D:\\projects\\codes\\voice_models\\paper\\reproduction\\reproduction_hinrichs2026\\model\\outputs_ablation\\B1_w060_balanced\\best.pt",
+  "checkpoint_meta": {
+    "epoch": 4,
+    "val_mode_acc": 0.8828828828828829,
+    "val_balanced_acc": 0.875035304857444,
+    "val_macro_f1": 0.862248727177356,
+    "val_loss": 0.3213727263856434
+  },
+  "data_root": "D:\\projects\\codes\\voice_models\\Retrieval-based-Voice-Conversion-WebUI\\data\\IPhone",
+  "n_total": 2978,
+  "n_by_mode": {
+    "Neutral": 852,
+    "Curbing": 515,
+    "Overdrive": 554,
+    "Edge": 1057
+  },
+  "n_correct": 2571,
+  "accuracy": 0.8633310946944258,
+  "balanced_accuracy": 0.8540920838521907,
+  "macro_f1": 0.8493610437681574,
+  "confusion_matrix": [
+    [
+      825,
+      21,
+      4,
+      2
+    ],
+    [
+      30,
+      452,
+      13,
+      20
+    ],
+    [
+      74,
+      23,
+      403,
+      54
+    ],
+    [
+      4,
+      66,
+      96,
+      891
+    ]
+  ],
+  "per_class_metrics": {
+    "Neutral": {
+      "precision": 0.8842443729903537,
+      "recall": 0.9683098591549296,
+      "f1": 0.9243697478991597,
+      "support": 852.0
+    },
+    "Curbing": {
+      "precision": 0.8042704626334519,
+      "recall": 0.8776699029126214,
+      "f1": 0.8393686165273908,
+      "support": 515.0
+    },
+    "Overdrive": {
+      "precision": 0.7810077519379846,
+      "recall": 0.7274368231046932,
+      "f1": 0.7532710280373831,
+      "support": 554.0
+    },
+    "Edge": {
+      "precision": 0.921406411582213,
+      "recall": 0.8429517502365185,
+      "f1": 0.8804347826086957,
+      "support": 1057.0
+    }
+  },
+  "inference_time_sec": 178.48121309280396,
+  "ms_per_wav": 59.93324818428608,
+  "params": {
+    "sr": 16000,
+    "max_seconds": 6.0,
+    "limit_per_class": null
+  }
+}

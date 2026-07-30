@@ -1,0 +1,47 @@
+{
+  "features": "..\\v3_1_features\\outputs\\features_hinrichs_v3_1.parquet",
+  "epochs": 20,
+  "batch_size": 8,
+  "lr": 3e-05,
+  "num_workers": 2,
+  "val_subjects": [
+    "s4"
+  ],
+  "mode_weight": 1.0,
+  "disabled_heads": [],
+  "loss_weights": {
+    "mode": 1.0,
+    "pitch": 0.0,
+    "loudness": 0.0,
+    "hnr": 0.0,
+    "alpha": 0.0,
+    "spectral_tilt": 0.0,
+    "lt_high": 0.0,
+    "wsn": 0.0,
+    "mps": 0.0,
+    "sffcc": 0.0,
+    "formant_ratio": 0.0,
+    "duration": 0.0,
+    "vowel": 0.0,
+    "mic": 0.0,
+    "singer": 0.0
+  },
+  "default_loss_weights": {
+    "mode": 0.35,
+    "pitch": 0.1,
+    "loudness": 0.1,
+    "hnr": 0.08,
+    "alpha": 0.08,
+    "spectral_tilt": 0.05,
+    "lt_high": 0.05,
+    "wsn": 0.03,
+    "mps": 0.03,
+    "sffcc": 0.03,
+    "formant_ratio": 0.03,
+    "duration": 0.02,
+    "vowel": 0.03,
+    "mic": 0.01,
+    "singer": 0.01
+  },
+  "seed": 42
+}

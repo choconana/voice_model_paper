@@ -1,0 +1,17 @@
+{
+  "output_dir": "outputs_ablation\\A3_w100_s4",
+  "best_epoch": 1,
+  "best_val_loss": 0.7818531249668752,
+  "best_val_mode_acc": 0.7877862595419848,
+  "best_val_balanced_acc": 0.6411055242757269,
+  "best_val_macro_f1": 0.6452471419547776,
+  "mode_weight": 1.0,
+  "disabled_heads": [],
+  "val_subjects": [
+    "s4"
+  ],
+  "seed": 42,
+  "total_time_min": 186.47442800998687,
+  "n_train": 11370,
+  "n_val": 1965
+}

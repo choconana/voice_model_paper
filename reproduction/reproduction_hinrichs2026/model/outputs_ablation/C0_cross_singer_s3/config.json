@@ -1,0 +1,50 @@
+{
+  "features": "D:\\projects\\codes\\voice_models\\paper\\reproduction\\reproduction_hinrichs2026\\v3_1_features\\outputs\\features_hinrichs_v3_1.parquet",
+  "epochs": 8,
+  "batch_size": 8,
+  "lr": 3e-05,
+  "num_workers": 2,
+  "val_subjects": [
+    "s3"
+  ],
+  "split_strategy": "subject",
+  "val_frac": 0.1,
+  "balanced_sampler": true,
+  "mode_weight": 0.6,
+  "disabled_heads": [],
+  "loss_weights": {
+    "mode": 0.6,
+    "pitch": 0.061538461538461535,
+    "loudness": 0.061538461538461535,
+    "hnr": 0.049230769230769224,
+    "alpha": 0.049230769230769224,
+    "spectral_tilt": 0.030769230769230767,
+    "lt_high": 0.030769230769230767,
+    "wsn": 0.01846153846153846,
+    "mps": 0.01846153846153846,
+    "sffcc": 0.01846153846153846,
+    "formant_ratio": 0.01846153846153846,
+    "duration": 0.012307692307692306,
+    "vowel": 0.01846153846153846,
+    "mic": 0.006153846153846153,
+    "singer": 0.006153846153846153
+  },
+  "default_loss_weights": {
+    "mode": 0.35,
+    "pitch": 0.1,
+    "loudness": 0.1,
+    "hnr": 0.08,
+    "alpha": 0.08,
+    "spectral_tilt": 0.05,
+    "lt_high": 0.05,
+    "wsn": 0.03,
+    "mps": 0.03,
+    "sffcc": 0.03,
+    "formant_ratio": 0.03,
+    "duration": 0.02,
+    "vowel": 0.03,
+    "mic": 0.01,
+    "singer": 0.01
+  },
+  "seed": 42
+}

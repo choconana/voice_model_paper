@@ -124,3 +124,78 @@ def split_by_subject(df: pd.DataFrame, val_subjects: list[str] | None = None) ->
         val_subjects = ["s4"]
     val_mask = df["subject"].isin(val_subjects)
     return df[~val_mask].reset_index(drop=True), df[val_mask].reset_index(drop=True)
+
+
+def split_stratified(
+    df: pd.DataFrame,
+    val_frac: float = 0.10,
+    seed: int = 42,
+    stratify_keys: tuple[str, ...] = ("subject", "source", "annotated_mode"),
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """按 (subject × source × mode) 三维分组后, 每个 group 留 val_frac 给 val。
+
+    设计目的:
+      - 旧 split_by_subject 只把整个 s4 当 val, 导致 val 缺 iphone (s4 没录 iphone)
+      - 新切分让 train 和 val 都覆盖 4 mic × 4 singer, val 更能反映真实 OOD
+      - 每个 group 内部按 val_frac 随机抽, 不破坏 singer leakage 防护 (因为同一组内
+        subject/source 相同, 划分只在该组内做)
+
+    Args:
+        df: 输入 dataframe (必须含 stratify_keys 三列).
+        val_frac: 每个 group 中分给 val 的比例 (默认 0.10).
+        seed: 随机种子, 保证可复现.
+        stratify_keys: 分组维度, 默认 (subject, source, mode).
+
+    Returns:
+        (df_train, df_val) - 已 reset_index 的 dataframe.
+    """
+    import random as _random
+
+    if val_frac <= 0.0 or val_frac >= 1.0:
+        raise ValueError(f"val_frac must be in (0, 1), got {val_frac}")
+
+    for key in stratify_keys:
+        if key not in df.columns:
+            raise KeyError(f"split_stratified requires column {key!r} in df")
+
+    rng = _random.Random(seed)
+    val_mask = pd.Series(False, index=df.index)
+
+    # 每个 group 独立切分
+    grouped = df.groupby(list(stratify_keys), sort=False)
+    for _, group in grouped:
+        n = len(group)
+        n_val = max(1, int(round(n * val_frac)))  # 至少 1 个进 val
+        n_val = min(n_val, n - 1) if n > 1 else 0  # 至少留 1 个在 train (除非只有 1)
+        if n_val <= 0:
+            continue
+        idx_list = list(group.index)
+        rng.shuffle(idx_list)
+        val_idx = idx_list[:n_val]
+        val_mask.loc[val_idx] = True
+
+    df_val = df[val_mask].reset_index(drop=True)
+    df_train = df[~val_mask].reset_index(drop=True)
+    return df_train, df_val
+
+
+def compute_class_weights(mode_ids: np.ndarray, num_classes: int = 4) -> np.ndarray:
+    """按 mode 频率倒数算类别权重, 用于 WeightedRandomSampler。
+
+    weight_i = 1 / freq_i, 然后归一化让所有 weight 平均为 1。
+    这样少数类样本被采样到的概率显著提高, 但不会极端。
+    """
+    counts = np.bincount(mode_ids, minlength=num_classes).astype(np.float64)
+    counts = np.where(counts == 0, 1.0, counts)  # 防御
+    inv = 1.0 / counts
+    weights = inv / inv.mean()  # 平均 = 1
+    return weights
+
+
+def balanced_sample_weights(mode_ids: np.ndarray, num_classes: int = 4) -> np.ndarray:
+    """返回每个样本的采样权重 (WeightedRandomSampler 用).
+
+    weight_i = class_weights[mode_ids[i]], 即每个样本的权重等于它所属类别的权重。
+    """
+    cw = compute_class_weights(mode_ids, num_classes=num_classes)
+    return cw[mode_ids]

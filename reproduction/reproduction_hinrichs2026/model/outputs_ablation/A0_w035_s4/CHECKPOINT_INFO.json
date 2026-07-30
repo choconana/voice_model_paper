@@ -1,0 +1,50 @@
+{
+  "model_id": "cvt_mode_encoder_035",
+  "display_name": "CVT 声乐模式多任务识别模型",
+  "checkpoint": "best.pt",
+  "architecture": "HuBERT-base + 14 head multi-output",
+  "backbone": "facebook/hubert-base-ls960 (Apache-2.0)",
+  "parameters": 94477065,
+  "state_tensors": 241,
+  "best_epoch": 1,
+  "best_val_loss": 0.4797236777054585,
+  "best_val_mode_acc": 0.7745547073791349,
+  "best_val_balanced_acc": 0.6158161657056987,
+  "best_val_macro_f1": 0.6316391329189117,
+  "loss_weights": {
+    "mode": 0.35,
+    "pitch": 0.10,
+    "loudness": 0.10,
+    "hnr": 0.08,
+    "alpha": 0.08,
+    "spectral_tilt": 0.05,
+    "lt_high": 0.05,
+    "wsn": 0.03,
+    "mps": 0.03,
+    "sffcc": 0.03,
+    "formant_ratio": 0.03,
+    "duration": 0.02,
+    "vowel": 0.03,
+    "mic": 0.01,
+    "singer": 0.01
+  },
+  "training": {
+    "epochs": 20,
+    "batch_size": 8,
+    "lr": 3e-05,
+    "optimizer": "AdamW (weight_decay=0.01)",
+    "scheduler": "CosineAnnealingLR (T_max=epochs*steps, eta_min=lr*0.01)",
+    "seed": 42,
+    "val_subjects": ["s4"],
+    "train_samples": 11370,
+    "val_samples": 1965
+  },
+  "data": {
+    "dataset": "Hinrichs 2026 — A Dataset for Automatic Vocal Mode Classification",
+    "zenodo_id": "14276415",
+    "data_license": "CC BY-NC 4.0"
+  },
+  "model_license": "CC BY-NC 4.0",
+  "validation_metric_note": "本 checkpoint 的 best_val_balanced_acc (61.58%) 是 4 类平均 recall；论文中 ResNet18 报告的 81.3% 与本模型无关，不要混用。",
+  "sha256_best_pt": "F0DEE32E6187D984C73F6E01934C6F6CFA2DC02B83BB641C2B70414E8BECFD4F"
+}
